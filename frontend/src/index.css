@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:wght@300;400;700&display=swap');
+
+/* global layout */
+
+html,
+body,
+#root {
+    height: 100%;
+}
+
+.leaflet-container {
+    height: 400px;
+    width: 100%;
+}
+
+.theme-bg {
+    /* sky blue -> sunset gradient */
+    background: linear-gradient(180deg, var(--travel-sky), var(--travel-sunset));
+}
+
+:root {
+    --travel-sky: #7dd3fc;
+    --travel-sun: #ffdf5d;
+    --travel-coral: #ff7a66;
+    --travel-turquoise: #06b6d4;
+    --travel-sunset: #ff7a59;
+}
+
+body {
+    font-family: theme('fontFamily.body');
+    background: linear-gradient(180deg, var(--travel-sky) 0%, #fff 30%);
+}
+
+.btn {
+    @apply px-4 py-2 rounded-full text-white shadow-md transform transition-all duration-200;
+    background: linear-gradient(90deg, var(--travel-sun), var(--travel-coral));
+}
+.btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 10px 20px rgba(0,0,0,0.12); }
+
+/* travel themed card */
+.card-hero {
+    background: rgba(255,255,255,0.66);
+    backdrop-filter: blur(6px);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+}
+
+/* subtle interactive polish */
+.card-hero:hover { transform: translateY(-6px); box-shadow: 0 18px 40px rgba(0,0,0,0.14); transition: transform 220ms ease, box-shadow 220ms ease; }
+.card-hero img { transition: transform 400ms ease; }
+.card-hero:hover img { transform: scale(1.04) translateY(-4px); }
+
+.site-header { background: linear-gradient(90deg, var(--travel-sky), var(--travel-coral)); }
+.site-header .title { color: white; font-family: 'Montserrat', sans-serif; }
+
+.sidebar-fixed { position: sticky; top: 24px; }
+
+/* small card badges */
+.badge-pill { background: rgba(255,255,255,0.9); padding: 6px 10px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.06); }
+
+
+/* pulsing marker styles for divIcon */
+
+.pulse-marker {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #06b6d4;
+    /* default accent */
+    box-shadow: 0 0 0 rgba(6, 183, 212, 0.4);
+    position: relative;
+}
+
+.pulse-marker::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    animation: pulse 1.6s infinite;
+    opacity: 0.6;
+}
+
+@keyframes pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.6
+    }
+    70% {
+        transform: translate(-50%, -50%) scale(2.6);
+        opacity: 0
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(2.6);
+        opacity: 0
+    }
+}
